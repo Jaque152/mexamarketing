@@ -4,37 +4,37 @@
 
 @layer base {
   :root {
-    --background: 220 30% 96%; /* Cool tech gray/white */
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 190 100% 50%; /* Electric Cyan */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222 47% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 270 100% 60%; /* Neon Purple */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 190 100% 50%;
-    --radius: 0.5rem;
+    --background: 60.00 30.43% 95.49%;
+    --foreground: 90.00 9.52% 8.24%;
+    --card: 0.00 0.00% 100.00%;
+    --card-foreground: 90.00 9.52% 8.24%;
+    --popover: 0.00 0.00% 100.00%;
+    --popover-foreground: 90.00 9.52% 8.24%;
+    --primary: 77.48 87.28% 66.08%;
+    --primary-foreground: 90.00 9.52% 8.24%;
+    --secondary: 78.00 16.67% 88.24%;
+    --secondary-foreground: 90.00 9.52% 8.24%;
+    --muted: 78.00 16.67% 88.24%;
+    --muted-foreground: 87.69 6.95% 36.67%;
+    --accent: 346.24 48.02% 44.51%;
+    --accent-foreground: 0.00 0.00% 100.00%;
+    --destructive: 353.79 67.44% 42.16%;
+    --destructive-foreground: 0.00 0.00% 100.00%;
+    --border: 78.00 16.67% 88.24%;
+    --input: 85.71 12.50% 78.04%;
+    --ring: 85.00 100.00% 18.82%;
+    --radius: 0.75rem;
 
-    /* BRAND TOKENS (Tech Vibrant Palette) */
-    --clay: #00E5FF;       /* Electric Cyan (Reemplaza el terracota) */
-    --clay-deep: #0055FF;  /* Deep Electric Blue */
-    --ochre: #B026FF;      /* Neon Purple (Reemplaza el naranja/ocre) */
-    --ink: #0A0F1C;        /* Deep Space Navy (Reemplaza el café oscuro) */
-    --ink-2: #1A233A;      /* Lighter Navy */
-    --cream: #F0F4F8;      /* Cool Tech White */
-    --cream-paper: #FFFFFF;/* Pure White */
-    --sand: #E2E8F0;       /* Cool slate borders */
-    --sand-deep: #CBD5E1;  /* Slate deep */
+    /* Mexa Marketing — alias de marca existentes */
+    --clay: #C8F45D;
+    --clay-deep: #386000;
+    --ochre: #A83B54;
+    --ink: #151713;
+    --ink-2: #232820;
+    --cream: #F7F7F0;
+    --cream-paper: #FFFFFF;
+    --sand: #E3E6DC;
+    --sand-deep: #C8CEC0;
   }
 }
 
@@ -58,7 +58,7 @@
     color: var(--cream-paper);
   }
 
-  /* thin tech scrollbar */
+  /* Scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
@@ -71,7 +71,7 @@
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--clay);
+    background: var(--clay-deep);
   }
 }
 
@@ -81,37 +81,37 @@
   }
 
   .display {
-    /* Cambiamos la fuente serif anticuada por la Sans principal para un look de software moderno */
+    /* Tipografía editorial de marca */
     font-family: var(--font-sans), system-ui, sans-serif; 
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    letter-spacing: -0.045em;
   }
 
   .eyebrow {
-    @apply font-mono text-[0.7rem] tracking-[0.2em] uppercase font-bold text-clay-deep;
+    @apply font-sans text-xs tracking-[0.16em] uppercase font-bold text-clay-deep;
   }
 
-  /* Cyber/Tech texture overlay */
+  /* Textura discreta: conservamos el componente Grain */
   .grain {
     position: fixed;
     inset: 0;
     z-index: 40;
     pointer-events: none;
-    opacity: 0.25;
+    opacity: 0.045;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   }
 
-  /* Vibrant tech gradient for dark sections */
+  /* Superficie oscura con luz de marca sutil */
   .ink-panel {
     background:
-      radial-gradient(100% 100% at 100% 0%, rgba(0, 229, 255, 0.15), transparent 50%),
-      radial-gradient(100% 100% at 0% 100%, rgba(176, 38, 255, 0.15), transparent 50%),
+      radial-gradient(100% 100% at 100% 0%, rgba(200, 244, 93, 0.08), transparent 50%),
+      radial-gradient(100% 100% at 0% 100%, rgba(168, 59, 84, 0.06), transparent 50%),
       var(--ink) !important;
   }
 
   .link-underline {
-    background-image: linear-gradient(var(--clay), var(--clay));
+    background-image: linear-gradient(currentColor, currentColor);
     background-position: 0 100%;
     background-repeat: no-repeat;
     background-size: 0% 2px;

@@ -11,7 +11,7 @@ export function ContactoClient() {
 
   const DETAILS = [
     { icon: Phone, label: t.contactPage.detailsLabelPhone, value: "+52 55 9826 1186", href: "tel:+525598261186" },
-    { icon: Mail, label: t.contactPage.detailsLabelEmail, value: "hola@devion.com.mx", href: "mailto:hola@devion.com.mx" },
+    { icon: Mail, label: t.contactPage.detailsLabelEmail, value: "support@mexamarketing.com.mx", href: "mailto:support@mexamarketing.com.mx" },
     {
       icon: MapPin,
       label: t.contactPage.detailsLabelAddress,
@@ -21,46 +21,46 @@ export function ContactoClient() {
   ];
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink min-h-screen">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#00E5FF08_1px,transparent_1px),linear-gradient(to_bottom,#00E5FF08_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+    <section className="relative isolate min-h-screen overflow-hidden bg-cream">
+      <div aria-hidden className="pointer-events-none absolute -bottom-44 -left-44 -z-10 h-[520px] w-[520px] rounded-full border border-sand-deep"></div>
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute -left-32 top-[-10%] h-[460px] w-[460px] rounded-full bg-clay/10 blur-[120px]" />
-        <div className="absolute right-[-12%] top-1/2 h-[420px] w-[420px] rounded-full bg-ochre/10 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-24 -left-24 h-[360px] w-[360px] rounded-full border border-sand-deep" />
+        <div className="pointer-events-none absolute -right-36 -top-36 h-[420px] w-[420px] rounded-full bg-clay/[0.15]" />
       </div>
 
-      <div className="mx-auto grid max-w-[1400px] gap-12 container-px py-14 sm:py-20 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
-        <div className="lg:pt-6">
-          <span className="eyebrow inline-flex items-center gap-2.5 text-clay">
-            <span className="h-2 w-2 rounded-sm bg-ochre" />
+      <div className="mx-auto grid max-w-[1320px] gap-6 container-px py-10 sm:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-10">
+        <div className="min-w-0 rounded-[2rem] bg-ink p-6 text-cream-paper sm:p-10">
+          <span className="eyebrow inline-flex items-center gap-2.5 rounded-full border border-clay/25 bg-clay/10 px-3 py-2 !text-clay">
+            <span className="h-2 w-2 rounded-full bg-clay" />
             {t.contactPage.eyebrow}
           </span>
-          <h1 className="display mt-6 text-5xl font-bold uppercase leading-[0.95] text-cream-paper sm:text-7xl">
+          <h1 className="display mt-7 break-words text-[clamp(2.5rem,4.5vw,4.8rem)] font-extrabold leading-[1.04] text-cream-paper">
             {t.contactPage.titlePart1}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-clay to-ochre">{t.contactPage.titlePart2}</span>
+            <span className="text-clay">{t.contactPage.titlePart2}</span>
           </h1>
-          <p className="mt-7 max-w-md text-pretty text-[0.95rem] font-mono leading-relaxed text-cream-paper/60">
+          <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-cream-paper/80">
             {t.contactPage.desc}
           </p>
 
-          <Button asChild className="mt-8 bg-ink-2 border border-clay/30 text-clay hover:bg-clay hover:text-ink transition-colors">
+          <Button asChild className="mt-7 min-h-12 max-w-full whitespace-normal rounded-full border border-clay/40 bg-ink-2 px-5 py-3 text-center font-bold text-clay hover:bg-clay hover:text-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
             <Link href="/personalizado">{t.contactPage.payBtn}</Link>
           </Button>
 
-          <div className="mt-12 space-y-5 border-t border-clay/20 pt-8">
+          <div className="mt-9 space-y-2 border-t border-cream-paper/[0.15] pt-5">
             {DETAILS.map((d) => (
               <a
                 key={d.label}
                 href={d.href}
-                className="group flex items-center gap-4"
+                className="group flex min-w-0 items-start gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-cream-paper/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-md border border-clay/20 bg-ink-2 text-clay transition-all group-hover:border-clay group-hover:bg-clay group-hover:text-ink group-hover:shadow-[0_0_15px_rgba(0,229,255,0.3)]">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-clay/20 bg-clay/10 text-clay transition-colors group-hover:bg-clay group-hover:text-ink">
                   <d.icon className="h-4 w-4" />
                 </span>
-                <span>
-                  <span className="block font-mono text-[0.62rem] uppercase tracking-[0.16em] text-cream-paper/40">
+                <span className="min-w-0">
+                  <span className="block text-[0.7rem] font-semibold uppercase tracking-wider text-cream-paper/70">
                     {d.label}
                   </span>
-                  <span className="text-cream-paper/90 font-medium transition-colors group-hover:text-clay font-mono text-sm mt-0.5 block">
+                  <span className="mt-1 block break-words text-sm font-medium leading-relaxed text-cream-paper transition-colors group-hover:text-clay">
                     {d.value}
                   </span>
                 </span>

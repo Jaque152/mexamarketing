@@ -1,6 +1,4 @@
-# Devion — Warm Editorial Reimagining
-
-Clone of Devion.com with a **different visual design** (warm editorial luxury: cream + terracotta/clay + espresso, Fraunces + Hanken Grotesk + JetBrains Mono) and added e-commerce functionality.
+# mexamarketing.com.mx — Warm Editorial Reimagining
 
 ## Foundation
 - [ ] Install shadcn components + framer-motion

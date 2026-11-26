@@ -6,33 +6,18 @@ interface LogoProps {
 }
 
 export function Logo({ className, variant = "default" }: LogoProps) {
-  // Adaptamos el color del texto si alguna vez lo usas en fondos claros
   const textColor = variant === "dark" ? "text-ink" : "text-cream-paper";
 
   return (
-    <div className={cn("group flex items-center gap-3", className)}>
-      {/* Símbolo (Monograma D) */}
-      <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-clay/40 bg-ink-2 shadow-[0_0_15px_rgba(0,229,255,0.25)] transition-all duration-300 group-hover:border-clay group-hover:shadow-[0_0_25px_rgba(0,229,255,0.5)]">
-        <div className="absolute inset-0 rounded-lg bg-clay/10" />
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          className="relative z-10 h-4 w-4 text-clay"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M7 4v16" />
-          <path d="M7 4h5a8 8 0 0 1 0 16H7" />
+    <div className={cn("group inline-flex shrink-0 items-center gap-2.5", className)}>
+      <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-clay text-ink transition-transform duration-300 group-hover:-rotate-6 sm:h-11 sm:w-11">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+          <path d="M4 19V5l8 8 8-8v14" />
         </svg>
       </div>
-
-      {/* Texto de la marca */}
-      <div className="flex flex-col">
-        <span className={cn("font-mono text-xl font-bold tracking-[0.15em] transition-colors group-hover:text-clay", textColor)}>
-          devion
-        </span>
+      <div className={cn("flex flex-col", textColor)}>
+        <span className="font-display text-[1.5rem] font-extrabold leading-[0.85] tracking-[-0.075em] sm:text-[1.9rem]">mexa</span>
+        <span className="mt-1 font-sans text-[0.5rem] font-bold leading-none tracking-[0.21em] sm:text-[0.59rem]">MARKETING</span>
       </div>
     </div>
   );

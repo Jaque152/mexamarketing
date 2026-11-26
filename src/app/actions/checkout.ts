@@ -1,6 +1,7 @@
 "use server";
 
 import { Resend } from "resend";
+import { renderPurchaseEmail } from "./email-templates";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 const KEYCOP_BASE_URL = "https://api.keycop.com/v1";
@@ -11,7 +12,7 @@ async function safeKeycopFetch(url: string, options: RequestInit) {
     headers.set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36");
   }
   if (!headers.has("Origin")) {
-    headers.set("Origin", "https://Devion.com.mx");
+    headers.set("Origin", "https://mexamarketing.com.mx");
   }
 
   const res = await fetch(url, { ...options, headers });
@@ -143,7 +144,7 @@ export async function processCheckout(payload: CheckoutPayload) {
         quantity: i.qty,
         id: String(i.product.id),
       })),
-      redirectUrl: "https://devion.com.mx/checkout",
+      redirectUrl: "https://mexamarketing.com.mx",
     };
 
     const saleData = await safeKeycopFetch(`${KEYCOP_BASE_URL}/sale`, {
@@ -187,8 +188,8 @@ async function enviarCorreos(
   totals: { subtotal: number; iva: number; total: number },
   lang: "es" | "en"
 ) {
-  const adminEmail = "hola@devion.com.mx";
-  const senderEmail = "Devion <hola@devion.com.mx>"; 
+  const adminEmail = "support@mexamarketing.com.mx";
+  const senderEmail = "Mexa Marketing <support@mexamarketing.com.mx>"; 
 
   const texts = {
     es: {
@@ -202,7 +203,7 @@ async function enviarCorreos(
       emailLabel: `Email:`,
       phoneLabel: `Teléfono:`,
       companyLabel: `Empresa/RFC:`,
-      footer: `Devion — Estudio Digital CDMX.`
+      footer: `mexamarketing — Estudio Digital CDMX.`
     },
     en: {
       subjectClient: `Thank you for your order! Folio: ${orderId}`,
@@ -215,51 +216,19 @@ async function enviarCorreos(
       emailLabel: `Email:`,
       phoneLabel: `Phone:`,
       companyLabel: `Company/Tax ID:`,
-      footer: `Devion — Digital Studio CDMX.`
+      footer: `mexamarketing — Digital Studio CDMX.`
     }
   };
 
   const t = texts[lang] || texts["es"];
   
-  const itemsListHtml = items.map((i) => `
-    <tr>
-      <td style="padding: 12px 0; border-bottom: 1px solid #27272A; color: #FAFAFA;">${i.qty}x ${i.product[lang].name}</td>
-      <td style="padding: 12px 0; border-bottom: 1px solid #27272A; text-align: right; color: #A1A1AA;">$${(i.product.priceMXN * i.qty).toFixed(2)} MXN</td>
-    </tr>
-  `).join("");
-
-  // Diseño oscuro Devion
-  const emailBody = `
-    <div style="font-family: 'Courier New', Courier, monospace; max-width: 600px; margin: 0 auto; background-color: #0A0A0A; color: #FAFAFA; border: 1px solid #00E5FF33; border-radius: 12px; overflow: hidden;">
-      <div style="background: linear-gradient(90deg, #00E5FF 0%, #B026FF 100%); height: 4px; width: 100%;"></div>
-      <div style="padding: 35px 30px;">
-        <h2 style="color: #00E5FF; margin-top: 0; font-size: 20px; text-transform: uppercase; letter-spacing: 1px;">${t.title}</h2>
-        <p style="font-size: 15px; line-height: 1.6; color: #EAEAEA;">${t.hello} <strong style="color: #00E5FF;">${form.nombre}</strong>,</p>
-        <p style="font-size: 14px; line-height: 1.6; color: #A1A1AA;">${t.intro}</p>
-        
-        <div style="margin-top: 30px; padding: 20px; background-color: #161616; border: 1px solid #27272A; border-radius: 8px;">
-          <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
-            ${itemsListHtml}
-            <tr>
-              <td style="padding: 16px 0 0 0; font-weight: bold; text-align: right; border-top: 1px dashed #3F3F46; color: #71717A; text-transform: uppercase; letter-spacing: 1px;">${t.totalPaid}</td>
-              <td style="padding: 16px 0 0 0; font-weight: bold; text-align: right; color: #00E5FF; font-size: 18px; border-top: 1px dashed #3F3F46;">$${totals.total.toFixed(2)} MXN</td>
-            </tr>
-          </table>
-        </div>
-
-        <h3 style="margin-top: 35px; color: #FAFAFA; font-size: 14px; text-transform: uppercase; letter-spacing: 2px;">${t.clientData}</h3>
-        <div style="font-size: 13px; color: #A1A1AA; line-height: 1.8; background-color: #161616; padding: 20px; border-radius: 8px; border: 1px solid #27272A;">
-          <strong style="color: #71717A;">${t.emailLabel}</strong> <span style="color: #FAFAFA;">${form.email}</span><br/>
-          <strong style="color: #71717A;">${t.phoneLabel}</strong> <span style="color: #FAFAFA;">${form.telefono}</span><br/>
-          <strong style="color: #71717A;">${t.companyLabel}</strong> <span style="color: #FAFAFA;">${form.empresa || "N/A"} / ${form.rfc || "N/A"}</span>
-        </div>
-
-        <div style="margin-top: 45px; padding-top: 25px; border-top: 1px solid #27272A; text-align: center;">
-          <p style="margin: 0; font-size: 10px; color: #71717A; text-transform: uppercase; letter-spacing: 2px;">${t.footer}</p>
-        </div>
-      </div>
-    </div>
-  `;
+  // Solo datos comerciales; los datos de tarjeta no se entregan al renderizador.
+  const customer = {
+    nombre: form.nombre, apellidos: form.apellidos, email: form.email,
+    telefono: form.telefono, empresa: form.empresa, rfc: form.rfc,
+  };
+  const emailBody = renderPurchaseEmail(orderId, customer, items, totals, lang, "client");
+  const adminEmailBody = renderPurchaseEmail(orderId, customer, items, totals, lang, "admin");
 
   if (!process.env.RESEND_API_KEY) {
     console.warn("⚠️ Advertencia: RESEND_API_KEY no está configurada.");
@@ -272,6 +241,7 @@ async function enviarCorreos(
       to: form.email,
       subject: t.subjectClient,
       html: emailBody,
+      replyTo: adminEmail,
     });
     if (clientRes.error) console.error("❌ Error Resend (Cliente):", clientRes.error);
     else console.log("✅ Correo cliente enviado exitosamente.");
@@ -285,7 +255,8 @@ async function enviarCorreos(
       from: senderEmail,
       to: adminEmail,
       subject: t.subjectAdmin,
-      html: `<div style="background-color: #000000; padding: 30px;">${emailBody}</div>`,
+      html: adminEmailBody,
+      replyTo: form.email,
     });
     if (adminRes.error) console.error("❌ Error Resend (Admin):", adminRes.error);
     else console.log("✅ Correo admin enviado exitosamente.");

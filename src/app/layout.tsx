@@ -24,9 +24,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Devion.com.mx — Estudio digital · Diseño y desarrollo web a la medida",
+  title: "Mexa Marketing — Marketing digital, diseño y desarrollo web",
   description:
-    "Creamos páginas web, tiendas en línea y plataformas a la medida para emprendedores y empresas. Diseño profesional, entrega 100% en línea desde CDMX.",
+    "Marketing digital, páginas web, tiendas en línea y plataformas a la medida para emprendedores y empresas. Diseño profesional y soluciones digitales desde CDMX.",
 };
 
 export default function RootLayout({

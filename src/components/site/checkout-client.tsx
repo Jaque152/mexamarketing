@@ -50,12 +50,12 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label className="mb-2 block font-mono text-[0.66rem] uppercase tracking-[0.16em] text-ink/60">
+      <label className="mb-2 block text-sm font-bold text-ink">
         {label}
       </label>
       {children}
       {error && (
-        <p className="mt-1.5 font-mono text-[0.64rem] uppercase tracking-wide text-clay">
+        <p className="mt-2 text-xs font-medium text-destructive">
           {error}
         </p>
       )}
@@ -65,17 +65,17 @@ function Field({
 
 function SectionTitle({ n, title }: { n: string; title: string }) {
   return (
-    <div className="mb-5 flex items-center gap-3">
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-ink font-mono text-[0.66rem] text-cream-paper">
+    <div className="mb-6 flex items-center gap-3 border-b border-sand pb-4">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-clay text-sm font-extrabold tabular-nums text-ink">
         {n}
       </span>
-      <h2 className="display text-xl font-semibold text-ink">{title}</h2>
+      <h2 className="display text-2xl font-extrabold text-ink">{title}</h2>
     </div>
   );
 }
 
 const inputBase =
-  "flex h-12 w-full rounded-xl border-[1.5px] border-ink/15 bg-cream-paper px-4 text-[0.95rem] text-ink transition-all focus:border-clay focus:outline-none focus:ring-4 focus:ring-clay/15";
+  "flex w-full h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0 outline-none focus:border-clay-deep focus:ring-2 focus:ring-clay-deep/20";
 
 export function CheckoutClient() {
   const { items, subtotal, iva, total, hydrated, setQty, remove, clear } = useCart();
@@ -170,39 +170,39 @@ export function CheckoutClient() {
 
   if (order) {
     return (
-      <div className="mx-auto max-w-2xl container-px py-20 text-center sm:py-28">
-        <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-clay text-cream-paper">
+      <div className="mx-auto max-w-2xl container-px py-16 text-center sm:py-24">
+        <span className="mx-auto grid h-24 w-24 place-items-center rounded-[2rem] bg-clay text-ink">
           <Check className="h-9 w-9" />
         </span>
-        <h1 className="display mt-8 text-4xl font-semibold text-ink sm:text-5xl">
+        <h1 className="display mt-8 text-balance text-4xl font-extrabold text-ink sm:text-5xl">
           {t.checkout.successThankYou}
         </h1>
         <p className="mt-4 text-pretty text-lg text-muted-foreground">
           {t.checkout.successDesc}
         </p>
-        <div className="mx-auto mt-9 max-w-sm rounded-2xl border border-ink/10 bg-cream-paper p-6">
-          <div className="flex items-center justify-between border-b border-ink/10 pb-4">
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+        <div className="mx-auto mt-9 max-w-md rounded-[1.75rem] border border-sand bg-cream-paper p-6 text-left shadow-sm sm:p-8">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {t.checkout.folioLabel}
             </span>
-            <span className="font-mono text-sm font-semibold text-ink">
+            <span className="break-all text-sm font-bold tabular-nums text-ink">
               {order.no}
             </span>
           </div>
-          <div className="flex items-center justify-between pt-4">
-            <span className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {t.checkout.totalPaid}
             </span>
-            <span className="display text-2xl font-semibold text-clay">
+            <span className="display text-2xl font-extrabold tabular-nums text-clay-deep">
               {formatMXN(order.total)} MXN
             </span>
           </div>
         </div>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Button asChild>
+          <Button asChild className="min-h-12 rounded-full bg-clay px-6 font-bold text-ink shadow-none transition-colors hover:bg-ink hover:text-cream-paper focus-visible:ring-2 focus-visible:ring-clay-deep focus-visible:ring-offset-2">
             <Link href="/servicios">{t.checkout.exploreMore}</Link>
           </Button>
-          <Button asChild variant="outline">
+          <Button asChild variant="outline" className="min-h-12 rounded-full border-sand-deep bg-cream-paper px-6 font-bold text-ink hover:bg-sand">
             <Link href="/">{t.checkout.backHome}</Link>
           </Button>
         </div>
@@ -213,16 +213,16 @@ export function CheckoutClient() {
   if (hydrated && items.length === 0) {
     return (
       <div className="mx-auto flex max-w-xl flex-col items-center container-px py-24 text-center sm:py-32">
-        <span className="grid h-20 w-20 place-items-center rounded-full border border-dashed border-ink/25 text-ink/40">
+        <span className="grid h-24 w-24 place-items-center rounded-[2rem] border border-sand bg-clay/25 text-clay-deep">
           <ShoppingBag className="h-8 w-8" />
         </span>
-        <h1 className="display mt-7 text-4xl font-semibold text-ink">
+        <h1 className="display mt-7 text-balance text-4xl font-extrabold text-ink">
           {t.checkout.emptyTitle}
         </h1>
         <p className="mt-3 text-muted-foreground">
           {t.checkout.emptyDesc}
         </p>
-        <Button asChild className="mt-8">
+        <Button asChild className="mt-8 min-h-12 rounded-full bg-clay px-6 font-bold text-ink shadow-none transition-colors hover:bg-ink hover:text-cream-paper focus-visible:ring-2 focus-visible:ring-clay-deep focus-visible:ring-offset-2">
           <Link href="/servicios">
             {t.checkout.viewServices}
             <ArrowRight className="h-4 w-4" />
@@ -233,13 +233,13 @@ export function CheckoutClient() {
   }
 
   return (
-    <div className="mx-auto max-w-[1400px] container-px py-12 sm:py-16">
-      <div className="mb-10">
-        <span className="eyebrow inline-flex items-center gap-2.5 text-ink/60">
-          <span className="h-2 w-2 rounded-full bg-clay" />
+    <div className="mx-auto max-w-[1320px] container-px py-10 sm:py-16">
+      <div className="mb-8 rounded-[2rem] border border-sand bg-cream-paper p-6 sm:mb-10 sm:p-10">
+        <span className="eyebrow inline-flex items-center gap-2.5 rounded-full bg-clay/25 px-3 py-2 !text-clay-deep">
+          <span className="h-2 w-2 rounded-full bg-clay-deep" />
           {t.checkout.eyebrow}
         </span>
-        <h1 className="display mt-5 text-4xl font-black uppercase leading-none text-ink sm:text-6xl">
+        <h1 className="display mt-5 text-balance text-4xl font-extrabold leading-[1.05] text-ink sm:text-6xl">
           {t.checkout.title}
         </h1>
       </div>
@@ -247,14 +247,15 @@ export function CheckoutClient() {
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="grid gap-8 lg:grid-cols-[1fr_0.8fr] lg:gap-12"
+        className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start lg:gap-8"
       >
-        <div className="space-y-8">
-          <div className="rounded-[1.4rem] border border-ink/10 bg-cream-paper p-6 sm:p-8">
+        <div className="min-w-0 space-y-6">
+          <div className="min-w-0 rounded-[1.75rem] border border-sand bg-cream-paper p-5 shadow-sm sm:p-8">
             <SectionTitle n="01" title={t.checkout.contactSec} />
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label={t.checkout.name} error={errors.nombre}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   data-error={!!errors.nombre}
                   value={form.nombre || ""}
                   onChange={(e) => update("nombre", e.target.value)}
@@ -263,6 +264,7 @@ export function CheckoutClient() {
               </Field>
               <Field label={t.checkout.lastName} error={errors.apellidos}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.apellidos || ""}
                   onChange={(e) => update("apellidos", e.target.value)}
                   placeholder={t.checkout.lastName}
@@ -270,6 +272,7 @@ export function CheckoutClient() {
               </Field>
               <Field label="Email" error={errors.email}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   type="email"
                   value={form.email || ""}
                   onChange={(e) => update("email", e.target.value)}
@@ -278,6 +281,7 @@ export function CheckoutClient() {
               </Field>
               <Field label={t.contact.phone} error={errors.telefono}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.telefono || ""}
                   onChange={(e) => update("telefono", e.target.value)}
                   placeholder="+52 ..."
@@ -286,11 +290,12 @@ export function CheckoutClient() {
             </div>
           </div>
 
-          <div className="rounded-[1.4rem] border border-ink/10 bg-cream-paper p-6 sm:p-8">
+          <div className="min-w-0 rounded-[1.75rem] border border-sand bg-cream-paper p-5 shadow-sm sm:p-8">
             <SectionTitle n="02" title={t.checkout.billingSec} />
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label={t.checkout.company}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.empresa || ""}
                   onChange={(e) => update("empresa", e.target.value)}
                   placeholder={t.checkout.companyPlaceholder}
@@ -298,6 +303,7 @@ export function CheckoutClient() {
               </Field>
               <Field label={t.checkout.rfc}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.rfc || ""}
                   onChange={(e) => update("rfc", e.target.value.toUpperCase())}
                   placeholder="XAXX010101000"
@@ -309,6 +315,7 @@ export function CheckoutClient() {
                 className="sm:col-span-2"
               >
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.direccion || ""}
                   onChange={(e) => update("direccion", e.target.value)}
                   placeholder={t.checkout.addressPlaceholder}
@@ -316,6 +323,7 @@ export function CheckoutClient() {
               </Field>
               <Field label={t.checkout.city} error={errors.ciudad}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.ciudad || ""}
                   onChange={(e) => update("ciudad", e.target.value)}
                   placeholder={t.checkout.city}
@@ -323,6 +331,7 @@ export function CheckoutClient() {
               </Field>
               <Field label={t.checkout.state} error={errors.estado}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.estado || ""}
                   onChange={(e) => update("estado", e.target.value)}
                   placeholder={t.checkout.state}
@@ -330,6 +339,7 @@ export function CheckoutClient() {
               </Field>
               <Field label={t.checkout.zip} error={errors.cp}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.cp || ""}
                   onChange={(e) =>
                     update("cp", e.target.value.replace(/\D/g, "").slice(0, 5))
@@ -354,18 +364,18 @@ export function CheckoutClient() {
             </div>
           </div>
 
-          <div className="rounded-[1.4rem] border border-ink/10 bg-cream-paper p-6 sm:p-8">
+          <div className="min-w-0 rounded-[1.75rem] border border-sand bg-cream-paper p-5 shadow-sm sm:p-8">
             <SectionTitle n="03" title={t.checkout.paymentSec} />
             
-            <div className="mb-5 flex items-center justify-between gap-2 rounded-xl bg-sand/60 px-4 py-3 text-[0.78rem] text-ink/70">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sand bg-cream px-4 py-3 text-xs font-medium text-ink/80">
               <div className="flex items-center gap-2">
-                <Lock className="h-3.5 w-3.5 shrink-0 text-clay" />
+                <Lock className="h-4 w-4 shrink-0 text-clay-deep" />
                 Pago encriptado y seguro
               </div>
               <img 
                 src="/logo-keycop-2.png" 
                 alt="Procesado por Keycop Payments" 
-                className="h-[30px] object-contain opacity-80 mix-blend-multiply" 
+                className="h-[30px] max-w-[120px] object-contain" 
               />
             </div>
 
@@ -376,6 +386,7 @@ export function CheckoutClient() {
                 className="sm:col-span-2"
               >
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.card || ""}
                   onChange={(e) => update("card", fmtCard(e.target.value))}
                   placeholder="4242 4242 4242 4242"
@@ -388,6 +399,7 @@ export function CheckoutClient() {
                 className="sm:col-span-2"
               >
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.cardName || ""}
                   onChange={(e) => update("cardName", e.target.value)}
                   placeholder={t.checkout.cardNamePlaceholder}
@@ -395,6 +407,7 @@ export function CheckoutClient() {
               </Field>
               <Field label={t.checkout.exp} error={errors.exp}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.exp || ""}
                   onChange={(e) => update("exp", fmtExp(e.target.value))}
                   placeholder="MM/AA"
@@ -403,6 +416,7 @@ export function CheckoutClient() {
               </Field>
               <Field label="CVV" error={errors.cvc}>
                 <Input
+                  className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   type="password"
                   value={form.cvc || ""}
                   onChange={(e) =>
@@ -414,6 +428,7 @@ export function CheckoutClient() {
               </Field>
               <Field label={t.checkout.notes} className="sm:col-span-2">
                 <Textarea
+                  className="min-h-28 py-3 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
                   value={form.notas || ""}
                   onChange={(e) => update("notas", e.target.value)}
                   placeholder={t.checkout.notesPlaceholder}
@@ -424,52 +439,52 @@ export function CheckoutClient() {
           </div>
         </div>
 
-        <aside className="lg:sticky lg:top-28 lg:self-start">
-          <div className="ink-panel rounded-[1.4rem] p-7 text-cream-paper">
-            <p className="eyebrow text-clay">{t.checkout.summaryEyebrow}</p>
+        <aside className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+          <div className="ink-panel rounded-[1.75rem] p-5 text-cream-paper sm:p-7">
+            <p className="eyebrow !text-clay">{t.checkout.summaryEyebrow}</p>
 
-            <div className="mt-6 max-h-[340px] space-y-4 overflow-y-auto pr-1">
+            <div className="mt-6 max-h-[340px] space-y-3 overflow-y-auto pr-1">
               {items.map(({ product, qty }) => {
                 const data = product[lang];
                 
                 return (
-                  <div key={product.id} className="flex gap-3">
-                    <div className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-lg bg-cream-paper/[0.08]">
-                       <img src={product.imageUrl} alt={data.name} className="h-full w-full object-cover opacity-80" />
+                  <div key={product.id} className="flex items-start gap-3 rounded-xl border border-cream-paper/10 bg-ink-2 p-3">
+                    <div className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-cream-paper/10">
+                       <img src={product.imageUrl} alt={data.name} className="h-full w-full object-cover" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-cream-paper">
+                      <p className="break-words text-sm font-bold leading-snug text-cream-paper">
                         {data.name}
                       </p>
-                      <div className="mt-1.5 flex items-center justify-between">
-                        <div className="inline-flex items-center rounded-full border border-cream-paper/15">
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                        <div className="inline-flex shrink-0 items-center rounded-full border border-cream-paper/20 bg-ink">
                           <button
                             type="button"
                             onClick={() => setQty(product.id, qty - 1)}
-                            className="grid h-6 w-6 place-items-center text-cream-paper/60 hover:text-clay"
+                            className="grid h-9 w-9 place-items-center rounded-full text-cream-paper/80 transition-colors hover:bg-clay hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay"
                           >
                             <Minus className="h-3 w-3" />
                           </button>
-                          <span className="w-5 text-center font-mono text-xs">
+                          <span className="w-6 text-center text-xs font-semibold tabular-nums">
                             {qty}
                           </span>
                           <button
                             type="button"
                             onClick={() => setQty(product.id, qty + 1)}
-                            className="grid h-6 w-6 place-items-center text-cream-paper/60 hover:text-clay"
+                            className="grid h-9 w-9 place-items-center rounded-full text-cream-paper/80 transition-colors hover:bg-clay hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay"
                           >
                             <Plus className="h-3 w-3" />
                           </button>
                         </div>
-                        <span className="font-mono text-xs text-cream-paper/80">
-                          {formatMXN(product.priceMXN * qty)} MXN <span className="text-[0.55rem] text-cream-paper/50">+ IVA</span>
+                        <span className="text-xs font-semibold tabular-nums text-cream-paper">
+                          {formatMXN(product.priceMXN * qty)} MXN <span className="text-[0.65rem] font-medium text-cream-paper/70">+ IVA</span>
                         </span>
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => remove(product.id)}
-                      className="self-start text-cream-paper/35 hover:text-clay"
+                      className="grid h-8 w-8 shrink-0 place-items-center self-start rounded-full text-cream-paper/70 transition-colors hover:bg-cream-paper/10 hover:text-clay focus-visible:outline focus-visible:outline-2 focus-visible:outline-clay"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -478,20 +493,20 @@ export function CheckoutClient() {
               })}
             </div>
 
-            <dl className="mt-6 space-y-2 border-t border-cream-paper/10 pt-5 font-mono text-sm">
-              <div className="flex justify-between text-cream-paper/60">
+            <dl className="mt-6 space-y-3 border-t border-cream-paper/[0.15] pt-5 text-sm tabular-nums">
+              <div className="flex justify-between gap-3 text-cream-paper/75">
                 <dt>{t.cart.subtotal}</dt>
                 <dd>{formatMXN(subtotal)} MXN</dd>
               </div>
-              <div className="flex justify-between text-cream-paper/60">
+              <div className="flex justify-between gap-3 text-cream-paper/75">
                 <dt>IVA ({Math.round(IVA_RATE * 100)}%)</dt>
                 <dd>{formatMXN(iva)} MXN</dd>
               </div>
-              <div className="flex items-baseline justify-between border-t border-cream-paper/10 pt-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-t border-cream-paper/[0.15] pt-4">
                 <dt className="display text-base font-semibold text-cream-paper">
                   {t.cart.total}
                 </dt>
-                <dd className="display text-2xl font-semibold text-clay">
+                <dd className="display text-3xl font-extrabold tabular-nums text-clay">
                   {formatMXN(total)} MXN
                 </dd>
               </div>
@@ -501,7 +516,7 @@ export function CheckoutClient() {
               type="submit"
               variant="cream"
               size="lg"
-              className="mt-6 w-full"
+              className="mt-6 min-h-14 w-full rounded-full bg-clay px-5 font-bold text-ink hover:bg-cream-paper hover:text-ink focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
               disabled={loading || items.length === 0}
             >
               {loading ? (
@@ -516,7 +531,7 @@ export function CheckoutClient() {
                 </>
               )}
             </Button>
-            <p className="mt-4 flex items-center justify-center gap-1.5 font-mono text-[0.64rem] uppercase tracking-[0.12em] text-cream-paper/40">
+            <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-cream-paper/70">
               <Lock className="h-3 w-3" />
               {t.checkout.protected}
             </p>

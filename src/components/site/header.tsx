@@ -37,16 +37,16 @@ export function Header() {
         className={cn(
           "transition-all duration-300",
           scrolled
-            ? "border-b border-clay/20 bg-ink/85 backdrop-blur-md shadow-sm"
-            : "border-b border-transparent bg-ink/40 backdrop-blur-sm"
+            ? "border-b border-sand bg-cream-paper/95 backdrop-blur-xl shadow-sm"
+            : "border-b border-sand/70 bg-cream/95 backdrop-blur-md"
         )}
       >
-        <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-6 container-px">
-          <Link href="/" aria-label="Devion inicio">
-            <Logo />
+        <div className="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between gap-2 px-3 sm:gap-6 sm:px-8 lg:px-12">
+          <Link href="/" aria-label="Mexa Marketing inicio" className="shrink-0 rounded-xl">
+            <Logo variant="dark" />
           </Link>
 
-          <nav className="hidden items-center gap-9 md:flex">
+          <nav className="hidden items-center gap-2 xl:flex">
             {t.header.nav.map((l: { href: string; label: string }) => {
               const active = pathname === l.href;
               return (
@@ -54,8 +54,8 @@ export function Header() {
                   key={l.href}
                   href={l.href}
                   className={cn(
-                    "link-underline font-mono text-[0.72rem] uppercase tracking-[0.16em] font-semibold transition-colors",
-                    active ? "text-clay" : "text-cream-paper/70 hover:text-clay"
+                    "whitespace-nowrap rounded-full px-3 py-2.5 font-sans text-sm font-semibold transition-colors",
+                    active ? "bg-clay text-ink" : "text-ink/75 hover:bg-sand hover:text-ink"
                   )}
                 >
                   {l.label}
@@ -64,17 +64,17 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             {/* Selector de Idioma ES | EN */}
-            <div className="flex items-center rounded-md border border-clay/20 bg-ink-2 p-0.5 font-mono text-[0.68rem] font-bold tracking-wider">
+            <div className="flex items-center rounded-full border border-sand-deep bg-cream-paper p-0.5 font-sans text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setLang("es")}
                 className={cn(
-                  "rounded-sm px-2.5 py-1 transition-all",
+                  "rounded-full px-2 py-1.5 transition-colors sm:px-2.5",
                   lang === "es"
-                    ? "bg-clay text-ink shadow-[0_0_10px_rgba(0,229,255,0.3)]"
-                    : "text-clay/60 hover:text-clay"
+                    ? "bg-ink text-cream-paper"
+                    : "text-ink/70 hover:text-ink"
                 )}
               >
                 ES
@@ -83,17 +83,17 @@ export function Header() {
                 type="button"
                 onClick={() => setLang("en")}
                 className={cn(
-                  "rounded-sm px-2.5 py-1 transition-all",
+                  "rounded-full px-2 py-1.5 transition-colors sm:px-2.5",
                   lang === "en"
-                    ? "bg-clay text-ink shadow-[0_0_10px_rgba(0,229,255,0.3)]"
-                    : "text-clay/60 hover:text-clay"
+                    ? "bg-ink text-cream-paper"
+                    : "text-ink/70 hover:text-ink"
                 )}
               >
                 EN
               </button>
             </div>
 
-            <Button asChild size="sm" className="hidden sm:inline-flex bg-clay text-ink hover:bg-cream-paper font-bold shadow-[0_0_15px_rgba(0,229,255,0.2)]">
+            <Button asChild size="sm" className="hidden h-11 whitespace-nowrap rounded-full bg-clay px-5 font-bold text-ink transition-colors hover:bg-ink hover:text-cream-paper lg:inline-flex">
               <Link href="/contacto">{t.header.cta}</Link>
             </Button>
 
@@ -101,11 +101,11 @@ export function Header() {
               type="button"
               onClick={toggle}
               aria-label={t.header.cartAria}
-              className="relative grid h-10 w-10 place-items-center rounded-md border border-clay/20 bg-ink-2 text-clay transition-all hover:border-clay hover:shadow-[0_0_15px_rgba(0,229,255,0.2)]"
+              className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full border border-sand-deep bg-cream-paper text-ink transition-colors hover:border-ink hover:bg-sand sm:h-11 sm:w-11"
             >
               <ShoppingBag className="h-[18px] w-[18px]" />
               {hydrated && count > 0 && (
-                <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-ochre px-1 font-mono text-[0.62rem] font-bold text-white shadow-[0_0_10px_rgba(176,38,255,0.4)]">
+                <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-ochre px-1 text-[0.65rem] font-bold text-white ring-2 ring-cream-paper">
                   {count}
                 </span>
               )}
@@ -117,44 +117,44 @@ export function Header() {
                 <button
                   type="button"
                   aria-label={t.header.menuAria}
-                  className="grid h-10 w-10 place-items-center rounded-md border border-clay/20 bg-ink-2 text-clay transition-colors hover:border-clay md:hidden"
+                  className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ink text-cream-paper transition-colors hover:bg-ink-2 sm:h-11 sm:w-11 xl:hidden"
                 >
                   <Menu className="h-[18px] w-[18px]" />
                 </button>
               </SheetTrigger>
               <SheetContent
                 side="right"
-                className="ink-panel w-full border-l border-clay/20 p-0 text-cream-paper sm:max-w-sm [&>button]:text-cream-paper/70"
+                className="w-full border-l border-sand bg-cream p-0 text-ink sm:max-w-md [&>button]:text-ink"
               >
-                <div className="flex h-full flex-col bg-ink">
-                  <div className="border-b border-clay/20 px-7 py-6">
-                    <Logo variant="cream" />
+                <div className="flex h-full flex-col overflow-y-auto bg-cream">
+                  <div className="border-b border-sand px-7 py-7">
+                    <Logo variant="dark" />
                   </div>
-                  <nav className="flex flex-1 flex-col justify-center gap-1 px-7">
+                  <nav className="flex flex-1 flex-col justify-center gap-1 px-7 py-5">
                     {t.header.nav.map((l: { href: string; label: string }, i: number) => (
                       <SheetClose asChild key={l.href}>
                         <Link
                           href={l.href}
-                          className="group flex items-center gap-4 border-b border-clay/10 py-5"
+                          className="group flex items-center gap-4 border-b border-sand py-5"
                         >
-                          <span className="font-mono text-xs font-bold text-clay">
+                          <span className="font-mono text-xs font-bold text-clay-deep">
                             0{i + 1}
                           </span>
-                          <span className="display text-3xl font-bold text-cream-paper transition-colors group-hover:text-clay">
+                          <span className="display text-3xl font-bold text-ink transition-colors group-hover:text-clay-deep">
                             {l.label}
                           </span>
                         </Link>
                       </SheetClose>
                     ))}
                   </nav>
-                  <div className="px-7 py-7 bg-ink-2 border-t border-clay/20">
+                  <div className="border-t border-sand bg-cream-paper px-7 py-7">
                     <SheetClose asChild>
-                      <Button asChild size="lg" className="w-full bg-clay text-ink font-bold hover:bg-cream-paper">
+                      <Button asChild size="lg" className="h-12 w-full rounded-full bg-clay font-bold text-ink hover:bg-ink hover:text-cream-paper">
                         <Link href="/contacto">{t.header.cta}</Link>
                       </Button>
                     </SheetClose>
-                    <p className="mt-5 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-cream-paper/40">
-                      {t.header.contactEmail}
+                    <p className="mt-5 break-all text-center text-sm font-medium text-ink/70">
+                      support@mexamarketing.com.mx
                     </p>
                   </div>
                 </div>

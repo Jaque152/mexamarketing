@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactoClient } from "@/components/site/contacto-client";
 
 export const metadata: Metadata = {
-  title: "Contacto — Devion",
+  title: "Contacto — Mexa Marketing",
   description:
     "¿Tienes un proyecto? Hablemos. Completa el formulario y te enviaremos una propuesta personalizada.",
 };

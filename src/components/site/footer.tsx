@@ -29,18 +29,18 @@ export function Footer() {
   const legalRoutes = ["/privacidad", "/terminos", "/devoluciones"];
 
   return (
-    <footer className="ink-panel text-cream-paper border-t-4 border-clay">
+    <footer className="ink-panel border-t border-ink-2 text-cream-paper">
       <div className="mx-auto max-w-[1400px] container-px">
         {/* main */}
-        <div className="grid grid-cols-1 gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div className="space-y-6">
+        <div className="grid grid-cols-1 gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.2fr_1.1fr_1fr] lg:gap-16 lg:py-20">
+          <div className="space-y-7">
             <Logo variant="cream" />
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
               {t.footer.legal.map((label: string, index: number) => (
                 <Link
                   key={label}
                   href={legalRoutes[index] || "#"}
-                  className="w-fit font-mono text-[0.72rem] uppercase tracking-[0.12em] font-semibold text-cream-paper/50 transition-colors hover:text-clay"
+                  className="w-fit text-sm font-medium text-cream-paper/70 transition-colors hover:text-clay"
                 >
                   {label}
                 </Link>
@@ -48,26 +48,26 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="space-y-4">
-            <p className="eyebrow text-clay">{t.footer.contactEyebrow}</p>
-            <div className="flex flex-col gap-2 font-mono text-sm">
+          <div className="space-y-5">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-clay">{t.footer.contactEyebrow}</p>
+            <div className="flex flex-col gap-3 text-sm sm:text-base">
               <a
                 href="tel:+525598261186"
-                className="text-cream-paper/80 transition-colors hover:text-clay"
+                className="break-words font-medium text-cream-paper/80 transition-colors hover:text-clay"
               >
                 +52 55 9826 1186
               </a>
               <a
-                href="mailto:hola@devion.com.mx"
-                className="text-cream-paper/80 transition-colors hover:text-clay"
+                href="mailto:support@mexamarketing.com.mx"
+                className="break-words font-medium text-cream-paper/80 transition-colors hover:text-clay"
               >
-                hola@devion.com.mx
+                support@mexamarketing.com.mx
               </a>
             </div>
           </div>
 
-          <div className="space-y-4">
-            <p className="eyebrow text-clay">{t.footer.addressEyebrow}</p>
+          <div className="space-y-5">
+            <p className="font-sans text-xs font-bold uppercase tracking-[0.16em] text-clay">{t.footer.addressEyebrow}</p>
             <p className="max-w-xs text-sm leading-relaxed text-cream-paper/70 font-medium">
               {t.footer.addressText}
             </p>
@@ -79,12 +79,12 @@ export function Footer() {
         </div>
 
         {/* bottom */}
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-cream-paper/10 py-7 sm:flex-row sm:items-center">
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-cream-paper/40 font-semibold">
-            {t.footer.copyright.replace('Devion', 'Devion')}
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-cream-paper/[0.15] py-7 sm:flex-row sm:items-center">
+          <p className="text-xs font-medium text-cream-paper/[0.65]">
+            {t.footer.copyright.replace(/Mexa Marketing(?:\.com\.mx)?/gi, 'Mexa Marketing')}
           </p>
-          <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-cream-paper/40 font-semibold">
-            Devion Studio
+          <p className="text-xs font-medium text-cream-paper/[0.65]">
+            Mexa Marketing · mexamarketing.com.mx
           </p>
         </div>
       </div>

@@ -18,7 +18,7 @@ export const dictionaries = {
       cta: "Cuéntanos sobre tu proyecto",
       cartAria: "Mostrar carrito",
       menuAria: "Mostrar navegación",
-      contactEmail: "hola@devion.com.mx",
+      contactEmail: "support@mexamarketing.com.mx",
     },
 
     footer: {
@@ -32,7 +32,7 @@ export const dictionaries = {
       addressText:
         "Boulevard Adolfo López Mateos 2165, Interior 607A Oficina 607A-B Piso 6, Colonia Los Alpes, Alcaldía Álvaro Obregón, C.P. 01010, Ciudad de México",
       copyright:
-        "© 2026 Devion.com.mx — Desarrollado con propósito desde México.",
+        "© 2026 mexamarketing.com.mx — Desarrollado con propósito desde México.",
       studio: "Agencia digital",
     },
 
@@ -311,7 +311,7 @@ export const dictionaries = {
       cta: "Tell us about your project",
       cartAria: "Show shopping cart",
       menuAria: "Show navigation",
-      contactEmail: "hola@devion.com.mx",
+      contactEmail: "support@mexamarketing.com.mx",
     },
 
     footer: {
@@ -325,7 +325,7 @@ export const dictionaries = {
       addressText:
         "Boulevard Adolfo López Mateos 2165, Interior 607A Oficina 607A-B Piso 6, Colonia Los Alpes, Alcaldía Álvaro Obregón, C.P. 01010, Ciudad de México",
       copyright:
-        "© 2026 Devion.com.mx — Built with purpose in Mexico.",
+        "© 2026 mexamarketing.com.mx — Built with purpose in Mexico.",
       studio: "Digital Agency",
     },
 

@@ -72,100 +72,101 @@ export function PagoPersonalizadoClient() {
   };
 
   return (
-    <section className="relative isolate min-h-[calc(100vh-68px)] bg-ink py-16 sm:py-24 border-b border-clay/20 overflow-hidden">
-      {/* Malla tecnológica de fondo */}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#00E5FF0A_1px,transparent_1px),linear-gradient(to_bottom,#00E5FF0A_1px,transparent_1px)] bg-[size:40px_40px]"></div>
-      <div className="absolute top-1/4 right-0 h-96 w-96 rounded-full bg-ochre/10 blur-[120px] pointer-events-none" />
+    <section className="relative isolate min-h-[calc(100vh-68px)] overflow-hidden border-b border-sand bg-cream py-12 sm:py-20">
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-52 -left-44 -z-10 h-[540px] w-[540px] rounded-full border border-sand-deep" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-20 -z-10 h-80 w-80 rounded-full border border-sand-deep" />
 
-      <div className="mx-auto grid max-w-[1200px] gap-12 container-px lg:grid-cols-[1fr_1.2fr] lg:items-center lg:gap-20">
+      <div className="mx-auto grid max-w-[1320px] gap-8 container-px lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-14">
         
         {/* LADO IZQUIERDO: Títulos */}
-        <div>
-          <h1 className="display text-5xl font-bold uppercase leading-[1.05] tracking-tight text-cream-paper sm:text-[5.5rem]">
+        <div className="relative isolate min-w-0 overflow-hidden rounded-[2rem] bg-ink p-7 text-cream-paper sm:p-10 lg:p-12">
+          <div aria-hidden="true" className="absolute -bottom-24 -right-24 -z-10 h-72 w-72 rounded-full border border-clay/20" />
+          <div aria-hidden="true" className="mb-10 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-clay text-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6"><path d="M4 19V5l8 8 8-8v14" /></svg></div>
+          <h1 className="display break-words text-[clamp(2.4rem,4.8vw,4.8rem)] font-extrabold leading-[1.02] text-cream-paper">
             {t.customPayment.title1}
             <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-clay to-ochre">{t.customPayment.title2}</span>
+            <span className="text-clay">{t.customPayment.title2}</span>
           </h1>
-          <p className="mt-8 max-w-sm text-lg leading-relaxed text-cream-paper/70 font-mono text-sm">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-cream-paper/80 sm:text-lg">
             {t.customPayment.desc}
           </p>
         </div>
 
-        {/* LADO DERECHO: Formulario (Tech Mode) */}
-        <div className="rounded-xl border border-clay/20 bg-ink-2 p-7 shadow-[0_0_40px_rgba(0,229,255,0.05)] sm:p-12 relative">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-clay to-ochre rounded-t-xl" />
+        {/* LADO DERECHO: Formulario */}
+        <div className="relative min-w-0 overflow-hidden rounded-[2rem] border border-sand bg-cream-paper p-5 shadow-sm sm:p-9">
+          <div className="absolute inset-x-0 top-0 h-1.5 bg-clay" />
           
-          <form onSubmit={handleSubmit} noValidate className="space-y-7">
-            <div className="grid gap-7 sm:grid-cols-2">
+          <form onSubmit={handleSubmit} noValidate className="space-y-6">
+            <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-2.5 block ml-1 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-clay">
+                <label className="mb-2 block text-sm font-bold text-ink">
                   {t.customPayment.nameLabel}
                 </label>
                 <input
                   type="text"
                   value={form.nombre}
                   onChange={(e) => update("nombre", e.target.value)}
-                  className="h-12 w-full rounded-md border border-clay/30 bg-ink px-4 text-cream-paper outline-none transition-all focus:border-clay focus:ring-1 focus:ring-clay"
+                  className="h-12 w-full min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink outline-none transition-colors focus:border-clay-deep focus:ring-2 focus:ring-clay-deep/20"
                 />
-                {errors.nombre && <p className="mt-2 ml-1 font-mono text-[0.6rem] text-destructive uppercase tracking-wide">{errors.nombre}</p>}
+                {errors.nombre && <p className="mt-2 text-xs font-medium text-destructive">{errors.nombre}</p>}
               </div>
 
               <div>
-                <label className="mb-2.5 block ml-1 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-clay">
+                <label className="mb-2 block text-sm font-bold text-ink">
                   {t.customPayment.emailLabel}
                 </label>
                 <input
                   type="email"
                   value={form.correo}
                   onChange={(e) => update("correo", e.target.value)}
-                  className="h-12 w-full rounded-md border border-clay/30 bg-ink px-4 text-cream-paper outline-none transition-all focus:border-clay focus:ring-1 focus:ring-clay"
+                  className="h-12 w-full min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink outline-none transition-colors focus:border-clay-deep focus:ring-2 focus:ring-clay-deep/20"
                 />
-                {errors.correo && <p className="mt-2 ml-1 font-mono text-[0.6rem] text-destructive uppercase tracking-wide">{errors.correo}</p>}
+                {errors.correo && <p className="mt-2 text-xs font-medium text-destructive">{errors.correo}</p>}
               </div>
             </div>
 
             <div>
-              <label className="mb-2.5 block ml-1 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-clay">
+              <label className="mb-2 block text-sm font-bold text-ink">
                 {t.customPayment.refLabel}
               </label>
               <input
                 type="text"
                 value={form.referencia}
                 onChange={(e) => update("referencia", e.target.value)}
-                className="h-12 w-full rounded-md border border-clay/30 bg-ink px-4 text-cream-paper outline-none transition-all focus:border-clay focus:ring-1 focus:ring-clay"
+                className="h-12 w-full min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink outline-none transition-colors focus:border-clay-deep focus:ring-2 focus:ring-clay-deep/20"
               />
-              {errors.referencia && <p className="mt-2 ml-1 font-mono text-[0.6rem] text-destructive uppercase tracking-wide">{errors.referencia}</p>}
+              {errors.referencia && <p className="mt-2 text-xs font-medium text-destructive">{errors.referencia}</p>}
             </div>
 
             <div>
-              <label className="mb-2.5 block ml-1 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-clay">
+              <label className="mb-2 block text-sm font-bold text-ink">
                 {t.customPayment.amountLabel}
               </label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 font-mono text-clay/50">$</span>
+                <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-xl font-bold text-clay-deep">$</span>
                 <input
                   type="number"
                   step="0.01"
                   min="1"
                   value={form.monto}
                   onChange={(e) => update("monto", e.target.value)}
-                  className="h-14 w-full rounded-md border border-clay/30 bg-ink pl-8 pr-4 font-mono text-xl text-cream-paper outline-none transition-all focus:border-clay focus:ring-1 focus:ring-clay"
+                  className="h-16 w-full min-w-0 rounded-xl border border-sand-deep bg-cream pl-10 pr-4 text-2xl font-bold tabular-nums text-ink outline-none transition-colors focus:border-clay-deep focus:ring-2 focus:ring-clay-deep/20"
                 />
               </div>
-              {errors.monto && <p className="mt-2 ml-1 font-mono text-[0.6rem] text-destructive uppercase tracking-wide">{errors.monto}</p>}
+              {errors.monto && <p className="mt-2 text-xs font-medium text-destructive">{errors.monto}</p>}
             </div>
 
-            <div className="pt-4 flex justify-center">
+            <div className="pt-2">
               <button
                 type="submit"
-                className="group flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-clay px-12 font-sans text-sm font-bold tracking-widest text-ink transition-all hover:bg-cream-paper shadow-[0_0_20px_rgba(0,229,255,0.3)]"
+                className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-clay px-5 py-3 text-base font-bold text-ink transition-colors hover:bg-ink hover:text-cream-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay-deep"
               >
                 {t.customPayment.button}
                 <ChevronsRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </button>
             </div>
 
-            <div className="mt-8 text-center font-mono text-[0.64rem] uppercase tracking-[0.14em] text-cream-paper/40">
+            <div className="space-y-1 border-t border-sand pt-5 text-center text-xs leading-relaxed text-ink/[0.65]">
               <p>{t.customPayment.note1}</p>
               <p>{t.customPayment.note2}</p>
             </div>

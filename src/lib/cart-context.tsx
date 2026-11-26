@@ -35,13 +35,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("Devion_cart");
+    const saved = localStorage.getItem("Mexa_cart");
     if (saved) setItems(JSON.parse(saved));
     setHydrated(true);
   }, []);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem("Devion_cart", JSON.stringify(items));
+    if (hydrated) localStorage.setItem("Mexa_cart", JSON.stringify(items));
   }, [items, hydrated]);
 
   const open = () => setIsOpen(true);

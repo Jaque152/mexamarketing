@@ -126,14 +126,14 @@ function Field({
 }: FieldProps) {
   return (
     <div className={className}>
-      <label className="mb-2 block font-mono text-[0.66rem] uppercase tracking-[0.16em] text-clay">
+      <label className="mb-2 block text-sm font-bold text-ink">
         {label}
       </label>
 
       {children}
 
       {error && (
-        <p className="mt-1.5 font-mono text-[0.66rem] uppercase tracking-wide text-destructive">
+        <p className="mt-2 text-xs font-medium text-destructive">
           {error}
         </p>
       )}
@@ -405,24 +405,24 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="flex min-h-[440px] flex-col items-center justify-center rounded-xl border border-clay/20 bg-ink-2 p-10 text-center shadow-[0_0_30px_rgba(0,229,255,0.05)]">
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-clay text-ink shadow-[0_0_20px_rgba(0,229,255,0.4)]">
+      <div className="flex min-h-[440px] min-w-0 flex-col items-center justify-center rounded-[2rem] border border-sand bg-cream-paper p-7 text-center shadow-sm sm:p-10">
+        <span className="grid h-20 w-20 place-items-center rounded-[1.5rem] bg-clay text-ink">
           <Check
             className="h-7 w-7"
             strokeWidth={3}
           />
         </span>
 
-        <h3 className="display mt-6 text-3xl font-bold text-cream-paper">
+        <h3 className="display mt-6 text-balance text-3xl font-extrabold text-ink">
           {t.contact.successTitle}
         </h3>
 
-        <p className="mt-3 max-w-sm font-mono text-sm text-cream-paper/60">
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
           {t.contact.successDesc}
         </p>
 
         <Button
-          className="mt-8 border border-clay/30 bg-ink text-clay transition-colors hover:bg-clay hover:text-ink"
+          className="mt-8 min-h-12 rounded-full bg-clay px-6 font-bold text-ink shadow-none transition-colors hover:bg-ink hover:text-cream-paper focus-visible:ring-2 focus-visible:ring-clay-deep focus-visible:ring-offset-2"
           onClick={() => {
             setForm(EMPTY);
             setErrors({});
@@ -443,9 +443,9 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative rounded-xl border border-clay/20 bg-ink-2 p-6 shadow-[0_0_30px_rgba(0,229,255,0.05)] sm:p-9"
+      className="relative min-w-0 self-start overflow-hidden rounded-[2rem] border border-sand bg-cream-paper p-5 pt-8 shadow-sm sm:p-9 sm:pt-10"
     >
-      <div className="absolute left-0 top-0 h-1 w-full rounded-t-xl bg-gradient-to-r from-clay to-ochre" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-clay" />
 
       {/* ==================================================
           HONEYPOT OCULTO
@@ -487,7 +487,7 @@ export function ContactForm() {
           CAMPOS
          ================================================== */}
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         {/* NOMBRE */}
 
         <Field
@@ -495,7 +495,7 @@ export function ContactForm() {
           error={errors.nombre}
         >
           <Input
-            className="border-clay/30 bg-ink text-cream-paper focus-visible:border-clay focus-visible:ring-clay"
+            className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
             value={form.nombre}
             onChange={(event) =>
               update(
@@ -516,7 +516,7 @@ export function ContactForm() {
           error={errors.correo}
         >
           <Input
-            className="border-clay/30 bg-ink text-cream-paper focus-visible:border-clay focus-visible:ring-clay"
+            className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
             type="email"
             value={form.correo}
             onChange={(event) =>
@@ -538,7 +538,7 @@ export function ContactForm() {
           error={errors.telefono}
         >
           <Input
-            className="border-clay/30 bg-ink text-cream-paper focus-visible:border-clay focus-visible:ring-clay"
+            className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
             type="tel"
             inputMode="numeric"
             value={form.telefono}
@@ -558,7 +558,7 @@ export function ContactForm() {
           label={t.contact.subject}
         >
           <Input
-            className="border-clay/30 bg-ink text-cream-paper focus-visible:border-clay focus-visible:ring-clay"
+            className="h-12 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
             value={form.asunto}
             onChange={(event) =>
               update(
@@ -580,7 +580,7 @@ export function ContactForm() {
           className="sm:col-span-2"
         >
           <Textarea
-            className="resize-none border-clay/30 bg-ink text-cream-paper focus-visible:border-clay focus-visible:ring-clay"
+            className="resize-none min-h-36 py-3 min-w-0 rounded-xl border border-sand-deep bg-cream px-4 text-base text-ink shadow-none placeholder:text-ink/[0.48] focus-visible:border-clay-deep focus-visible:ring-2 focus-visible:ring-clay-deep/20 focus-visible:ring-offset-0"
             value={form.mensaje}
             onChange={(event) =>
               update(
@@ -603,7 +603,7 @@ export function ContactForm() {
       <Button
         type="submit"
         size="lg"
-        className="mt-7 w-full bg-clay font-bold text-ink shadow-[0_0_15px_rgba(0,229,255,0.3)] transition-all hover:bg-cream-paper"
+        className="mt-7 min-h-14 w-full rounded-full bg-clay px-6 font-bold text-ink shadow-none transition-colors hover:bg-ink hover:text-cream-paper focus-visible:ring-2 focus-visible:ring-clay-deep focus-visible:ring-offset-2"
         disabled={loading}
       >
         {loading ? (

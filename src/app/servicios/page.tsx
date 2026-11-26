@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ServiciosClient } from "@/components/site/servicios-client";
 
 export const metadata: Metadata = {
-  title: "Servicios — Devion",
+  title: "Servicios — Mexa Marketing",
   description:
     "Planes de diseño y desarrollo web a la medida: páginas web, tiendas en línea, plataformas, branding y marketing. Precios en MXN.",
 };
