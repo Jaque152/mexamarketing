@@ -84,7 +84,7 @@ export function CheckoutClient() {
   const [form, setForm] = useState<Partial<CheckoutFormState>>({ pais: "México" });
   const [errors, setErrors] = useState<Partial<Record<keyof CheckoutFormState, string>>>({});
   const [loading, setLoading] = useState(false);
-  const [order, setOrder] = useState<{ no: string; total: number } | null>(null);
+  const [order, setOrder] = useState<{ total: number } | null>(null);
 
   const update = (k: keyof CheckoutFormState, v: string) => {
     setForm((f) => ({ ...f, [k]: v }));
@@ -159,7 +159,7 @@ export function CheckoutClient() {
         return;
       }
       
-      setOrder({ no: result.orderId!, total });
+      setOrder({ total });
       clear();
       toast(t.checkout.toastConfirmed, { description: `${t.checkout.toastFolio} ${result.orderId}` });
       
@@ -181,15 +181,7 @@ export function CheckoutClient() {
           {t.checkout.successDesc}
         </p>
         <div className="mx-auto mt-9 max-w-md rounded-[1.75rem] border border-sand bg-cream-paper p-6 text-left shadow-sm sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              {t.checkout.folioLabel}
-            </span>
-            <span className="break-all text-sm font-bold tabular-nums text-ink">
-              {order.no}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {t.checkout.totalPaid}
             </span>
